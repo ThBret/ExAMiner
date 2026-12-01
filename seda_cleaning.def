@@ -1,0 +1,55 @@
+Bootstrap: docker
+From: pegi3s/seda
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+
+    apt-get update && apt-get install -y \
+        openjdk-17-jre-headless \
+        wget \
+        bzip2 \
+        ca-certificates
+
+    apt-get clean
+    rm -rf /var/lib/apt/lists/*
+
+    cat <<'EOF' > /usr/local/bin/seda
+#!/bin/bash
+
+DIR=/opt/SEDA
+
+export SEDA_JAVA_MEMORY=${SEDA_JAVA_MEMORY:--Xmx2G}
+
+java \
+  -Dseda.local.execution.enabled=false \
+  ${SEDA_JAVA_MEMORY} \
+  ${JAVA_USER_D_ARGS} \
+  -Dseda.java.path="$(dirname $(which java))/" \
+  -classpath "$DIR/jars/*:$DIR/lib/*" \
+  org.sing_group.seda.cli.SedaCliApplication \
+  "$@"
+EOF
+
+    chmod +x /usr/local/bin/seda
+
+    wget -qO- https://micro.mamba.pm/api/micromamba/linux-64/latest | \
+        tar -xvj bin/micromamba
+
+    mv bin/micromamba /usr/local/bin/
+
+    mkdir -p /opt/conda
+
+    micromamba create \
+        -y \
+        -p /opt/conda \
+        -c conda-forge \
+        -c bioconda \
+        clipkit \
+        seqkit \
+        iqtree \
+        amas
+
+    micromamba clean --all --yes
+
+%environment
+    export PATH=/opt/conda/bin:/usr/local/bin:$PATH

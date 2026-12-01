@@ -1,0 +1,22 @@
+Bootstrap: docker
+From: mambaorg/micromamba:latest
+
+%post
+    export PATH=/opt/conda/bin:$PATH
+
+    micromamba install -y -n base \
+        -c conda-forge \
+        -c bioconda \
+        mrbayes=3.2.7a \
+        goalign=0.4.1 \
+        gotree=0.4.5
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
+
+%runscript
+    echo "MrBayes 3.2.7a + goalign 0.4.1 + gotree 0.4.5"
+
+%labels
+    Author tbret
+    Software "MrBayes 3.2.7a + goalign 0.4.1 + gotree 0.4.5"

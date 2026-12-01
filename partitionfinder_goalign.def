@@ -1,0 +1,50 @@
+Bootstrap: docker
+From: mambaorg/micromamba:latest
+
+%post
+    export PATH=/opt/conda/bin:$PATH
+
+    micromamba install -y -n base \
+        -c conda-forge \
+        -c bioconda \
+        python=2.7 \
+        numpy \
+        pandas \
+        pytables \
+        pyparsing \
+        scipy \
+        scikit-learn \
+        goalign=0.4.1 \
+        curl
+
+    export PATH=/opt/conda/bin:$PATH
+
+    # Install PartitionFinder 2.1.1
+    cd /opt
+
+    curl -L -o v2.1.1.tar.gz \
+        https://github.com/brettc/partitionfinder/archive/v2.1.1.tar.gz
+
+    tar xfz v2.1.1.tar.gz
+    mv partitionfinder-2.1.1 partitionfinder
+    chmod +x /opt/partitionfinder/PartitionFinder.py
+
+    rm -f v2.1.1.tar.gz
+
+    # PartitionFinder wrapper
+    cat <<'EOF' > /usr/local/bin/partitionfinder
+#!/bin/bash
+python /opt/partitionfinder/PartitionFinder.py "$@"
+EOF
+
+    chmod +x /usr/local/bin/partitionfinder
+
+%environment
+    export PATH=/opt/conda/bin:/usr/local/bin:$PATH
+
+%runscript
+    echo "PartitionFinder 2.1.1 + goalign 0.4.1"
+
+%labels
+    Author tbret
+    Software "PartitionFinder 2.1.1 + goalign 0.4.1"
