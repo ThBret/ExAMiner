@@ -8,18 +8,16 @@ The following image filenames must be preserved, as they are referenced directly
 
 | SIF image | Definition file |
 |---|---|
-| `sra.sif` | `sra.recovered.def` |
-| `fastp_1.1.0.sif` | `fastp_1.1.0.recovered.def` |
-| `exonerate_2.4.0_biopython_numpy.sif` | `exonerate_2.4.0_biopython_numpy.recovered.def` |
-| `bwa_0.7.19_samtools_1.24_bamutil_1.0.15.sif` | `bwa_0.7.19_samtools_1.24_bamutil_1.0.15.recovered.def` |
-| `samtools_1.24_seqkit_2.13.0.sif` | `samtools_1.24_seqkit_2.13.0.recovered.def` |
-| `macse_2.07.sif` | `macse_2.07.recovered.def` |
+| `sra.sif` | `sra.def` |
+| `fastp_1.1.0.sif` | `fastp_1.1.0.def` |
+| `exonerate_2.4.0_biopython_numpy.sif` | `exonerate_2.4.0_biopython_numpy.def` |
+| `bwa_0.7.19_samtools_1.24_bamutil_1.0.15.sif` | `bwa_0.7.19_samtools_1.24_bamutil_1.0.15.def` |
+| `samtools_1.24_seqkit_2.13.0.sif` | `samtools_1.24_seqkit_2.13.0.def` |
+| `macse_2.07.sif` | `macse_2.07.def` |
 | `seda_cleaning.sif` | `seda_cleaning.def` |
 | `filtering.sif` | `filtering.def` |
 | `partitionfinder_2.1.1_goalign_0.4.1.sif` | `partitionfinder_goalign.def` |
 | `mrbayes_3.2.7a_goalign_0.4.1_gotree_0.4.5.sif` | `mrbayes.def` |
-
-The recovered definitions for MrBayes and PartitionFinder may also be present. The script below prefers the recovered versions where available, otherwise it uses the original definition files.
 
 ### Build all containers
 
