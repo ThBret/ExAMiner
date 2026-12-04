@@ -38,23 +38,13 @@ set -euo pipefail
 CONTAINER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$CONTAINER_DIR"
 
-# Select the first available definition file from the candidates.
+# Build a container from its definition file.
 build_container() {
     local image="$1"
-    shift
+    local def="$2"
 
-    local def=""
-
-    for candidate in "$@"; do
-        if [[ -f "$candidate" ]]; then
-            def="$candidate"
-            break
-        fi
-    done
-
-    if [[ -z "$def" ]]; then
-        echo "ERROR: No definition file found for $image"
-        echo "Checked: $*"
+    if [[ ! -f "$def" ]]; then
+        echo "ERROR: Definition file not found: $def"
         exit 1
     fi
 
@@ -64,7 +54,7 @@ build_container() {
     echo "Definition: $def"
     echo "=========================================="
 
-    apptainer build --fakeroot "$image" "$def"
+    apptainer build --ignore-fakeroot-command sra.sif sra.def
 
     echo "Successfully built: $image"
 }
