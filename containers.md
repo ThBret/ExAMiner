@@ -84,7 +84,7 @@ build_container \
 # Samtools and SeqKit
 build_container \
     samtools_1.24_seqkit_2.13.0.sif \
-    samtools_1.24_seqkit_2.13.def \
+    samtools_1.24_seqkit_2.13.0.def \
     samtools_seqkit.def
 
 # MACSE
