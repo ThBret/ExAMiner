@@ -60,25 +60,25 @@ build_container() {
 # SRA / SRAssembler
 build_container \
     sra.sif \
-    sra.recovered.def \
+    sra.def \
     sra.def
 
 # fastp
 build_container \
     fastp_1.1.0.sif \
-    fastp_1.1.0.recovered.def \
+    fastp_1.1.0.def \
     fastp.def
 
 # Exonerate, Biopython and NumPy
 build_container \
     exonerate_2.4.0_biopython_numpy.sif \
-    exonerate_2.4.0_biopython_numpy.recovered.def \
+    exonerate_2.4.0_biopython_numpy.def \
     exonerate.def
 
 # BWA, Samtools and BamUtil
 build_container \
     bwa_0.7.19_samtools_1.24_bamutil_1.0.15.sif \
-    bwa_0.7.19_samtools_1.24_bamutil_1.0.15.recovered.def \
+    bwa_0.7.19_samtools_1.24_bamutil_1.0.15.def \
     bwa.def
 
 # Samtools and SeqKit
@@ -96,19 +96,19 @@ build_container \
 # SEDA cleaning
 build_container \
     seda_cleaning.sif \
-    seda_cleaning.recovered.def \
+    seda_cleaning.def \
     seda_cleaning.def
 
 # PhySSU filtering
 build_container \
     filtering.sif \
-    filtering.recovered.def \
+    filtering.def \
     filtering.def
 
 # PartitionFinder and GoAlign
 build_container \
     partitionfinder_2.1.1_goalign_0.4.1.sif \
-    partitionfinder_2.1.1_goalign_0.4.1.recovered.def \
+    partitionfinder_2.1.1_goalign_0.4.1.def \
     partitionfinder_goalign.def
 
 # MrBayes, GoAlign and GoTree
