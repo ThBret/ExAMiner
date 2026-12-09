@@ -32,8 +32,6 @@ Create a build script named `build_containers.sh`:
 ```bash
 #!/usr/bin/env bash
 
-set -euo pipefail
-
 # Build containers in the current directory.
 CONTAINER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$CONTAINER_DIR"
