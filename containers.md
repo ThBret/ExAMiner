@@ -84,13 +84,13 @@ build_container \
 # Samtools and SeqKit
 build_container \
     samtools_1.24_seqkit_2.13.0.sif \
-    samtools_1.24_seqkit_2.13.0.recovered.def \
+    samtools_1.24_seqkit_2.13.def \
     samtools_seqkit.def
 
 # MACSE
 build_container \
     macse_2.07.sif \
-    macse_2.07.recovered.def \
+    macse_2.07.def \
     macse.def
 
 # SEDA cleaning
@@ -114,7 +114,7 @@ build_container \
 # MrBayes, GoAlign and GoTree
 build_container \
     mrbayes_3.2.7a_goalign_0.4.1_gotree_0.4.5.sif \
-    mrbayes_3.2.7a_goalign_0.4.1_gotree_0.4.5.recovered.def \
+    mrbayes_3.2.7a_goalign_0.4.1_gotree_0.4.5.def \
     mrbayes.def
 
 echo
