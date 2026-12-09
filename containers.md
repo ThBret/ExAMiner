@@ -52,7 +52,7 @@ build_container() {
     echo "Definition: $def"
     echo "=========================================="
 
-    apptainer build --ignore-fakeroot-command sra.sif sra.def
+    apptainer build --ignore-fakeroot-command $image $def
 
     echo "Successfully built: $image"
 }
